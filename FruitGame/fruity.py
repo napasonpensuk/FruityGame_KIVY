@@ -270,6 +270,8 @@ class Fruit_Board(Screen):
                 if collided:
                     self.remove_widget(blade)
                     self.blades.remove(blade)
+                    self.sound = SoundLoader.load('../assets/sound/splashfruit.mp3')
+                    self.sound.play()
                     fruit.hp -= 1
                     self.score += 1
 
