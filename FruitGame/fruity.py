@@ -71,7 +71,8 @@ class Sprite(Widget):
         self.size = size
         self.exploded = False
         self.spawn()
-
+        Clock.schedule_interval(self.move, 1 / 60)
+        
     def spawn(self):
         self.source = Sprite.__source[self.model]
 
