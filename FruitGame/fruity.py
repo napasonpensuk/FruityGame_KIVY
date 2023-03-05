@@ -282,6 +282,8 @@ class Fruit_Board(Screen):
 
             elif collide_1_1(wid, self.ninja):
                 self.bonus.remove(wid)
+                self.sound = SoundLoader.load('../assets/sound/bonussound.mp3')
+                self.sound.play()
 
                 wid.explode()
                 callback = partial(self.clear_sprite, spr=wid)
@@ -327,6 +329,8 @@ class Fruit_Board(Screen):
             blademissile = self.ninja.shoot()           
             self.blades.append(blademissile)
             self.add_widget(blademissile)
+            self.sound = SoundLoader.load('../assets/sound/bladeshoot.mp3')
+            self.sound.play()
 
 class Root(ScreenManager):
     ...
