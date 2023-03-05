@@ -130,6 +130,12 @@ class Sprite(Widget):
         self.exploded = True
 
     def move(self, interval):
+        if self.model == 'bonus':
+            if self.exploded:
+                self.opacity -= 0.02
+            elif self.x <= 0 or (self.x >= 600 - self.size[0]):
+                self.vel_x *= -1
+                
         if self.model in ('watermelon', 'apple', 'mango', 'bonus', 'banana', 'kiwi', 'lime', 'peach', 'pear', 'pineapple', 'strawberry'):
             if self.exploded:
                 self.opacity -= 0.02
