@@ -315,6 +315,17 @@ class Fruit_Board(Screen):
         self.ninja.offset_x = None
         self.ninja.offset_y = None
 
+    def on_touch_move(self, touch):
+        if not self.in_play:
+            return super().on_touch_down(touch)
+
+        if self.ninja.offset_x and self.ninja.offset_y:
+            self.ninja.ninjacloud = True
+            self.ninja.center_x = min(max(touch.x + self.ninja.offset_x, self.ninja.size[0] / 2),
+                                       self.width - self.ninja.size[0] / 2)
+            self.ninja.center_y = min(max(touch.y + self.ninja.offset_y, self.ninja.size[1] / 2),
+                                       self.width - self.ninja.size[1] / 2)
+            
     def switch_screen(self, *args):
         self.remove_widget(self.pause_label)
         self.remove_widget(self.resume_label)
