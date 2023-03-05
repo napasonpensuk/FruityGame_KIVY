@@ -1,0 +1,134 @@
+#: import parse_color kivy.utils.get_color_from_hex
+#: import wipe kivy.uix.screenmanager.WipeTransition
+#: import __ kivymd.uix.button.MDRectangleFlatIconButton
+
+<Label>:
+    font_name: 'perpeta'  # perpeta
+    font_size: 25
+    color: 1, 1, 1, 1
+    markup: True
+
+<MyButton@MDRectangleFlatButton>:
+    font_name: 'OpenSans'
+    font_size: 20
+    pos_hint: {"center_y": 0.5}
+    size_hint: None, None
+    # must import the kivymd button to use this trick (rebind width)
+    width: dp(180) + (self.ids.lbl_txt.texture_size[0] - self.ids.lbl_txt.texture_size[0])
+    height: dp(40)
+    text_color: 1, 1, 1, 1
+    md_bg_color: 0, 1, 0, 0.2
+
+<Sprite>:
+    size_hint: (None, None)
+    canvas:
+        PushMatrix
+        Rotate:
+            angle: self.angle
+            origin: self.center
+        Color:
+            rgba: 1, 1, 1, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+            source: self.source
+        PopMatrix
+
+
+<Root>:
+    Login:
+    Fruit_Board:
+
+<Login>:
+    name: 'login'
+    canvas:
+        Color:
+            rgba: 1, 1, 1, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+            source: '../assets/login.jpg'
+
+    FloatLayout:
+        canvas.before:
+            # sprite window
+            Color:
+                rgba: 1, 1, 1, 0.1
+            Rectangle:
+                pos: self.size[0]/6, self.size[1] * 2/3
+                size: self.size[0] * 2/3, self.size[1] * 1/4
+
+            # border lines
+            Color:
+                rgba: 0, 1, 0.2, 1
+            Line:
+                points:
+                    self.size[0]/6, self.size[1] * 2/3, \
+                    self.size[0]/6, self.size[1] * 11/12, \
+                    self.size[0] * 5/6, self.size[1] * 11/12, \
+                    self.size[0] * 5/6, self.size[1] * 2/3, \
+                    self.size[0]/6, self.size[1] * 2/3
+                width: 0.2
+
+        Label:
+            text: 'Fruity Game'
+            pos_hint: {'center_y': 0.79}
+            font_size: 65
+
+        MyButton:
+            text: 'START'
+            pos_hint: {"center_x": 0.5, "center_y": 0.5}
+            on_release:
+                root.manager.transition = wipe()
+                root.manager.screens[1].in_play = True
+                app.root.current = 'Fruit_Board'
+
+        MyButton:
+            text: 'QUIT'
+            pos_hint: {"center_x": 0.5, "center_y": 0.4}
+            on_release: app.stop()
+
+<Fruit_Board>:
+    name: 'Fruit_Board'
+
+    ninja: ninja
+
+    canvas:
+        Color:
+            rgba: 1, 1, 1, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+            source: '../assets/Fruit-Board.jpg'
+
+    Label:
+        pos_hint: {"center_x": 0.5, "center_y": 0.96}
+        text: 'SCORE: ' + str(root.score)
+
+    ninja:
+        id: ninja
+        center_x: root.center_x
+        size: 220/1.5, 220/2 + 30
+        size_hint: (None, None)
+
+        # protection shield
+        canvas.before:
+            Color:
+                rgba: root.rgba_label
+            Ellipse:
+                pos: self.pos
+                size: self.size
+                source: '../assets/shield.png'  # invincible mode with shield
+
+        # ninja ride + ninjacloud
+        canvas:
+            Color:
+                rgba: parse_color('#ffffff')
+            Rectangle:
+                pos: self.pos
+                size: (self.size[0], 80) if self.ninjacloud else (0, 0)
+                source: '../assets/ninjacloud.png'
+            Rectangle:
+                pos: self.pos[0], self.pos[1] + 30
+                size: self.size[0], self.size[1] - 30
+                source: '../assets/ninja.png'
