@@ -137,7 +137,7 @@ class Sprite(Widget):
                 self.opacity -= 0.02
             elif self.x <= 0 or (self.x >= 600 - self.size[0]):
                 self.vel_x *= -1
-                
+
         if self.model in ('watermelon', 'apple', 'mango', 'bonus', 'banana', 'kiwi', 'lime', 'peach', 'pear', 'pineapple', 'strawberry'):
             if self.exploded:
                 self.opacity -= 0.02
@@ -335,11 +335,6 @@ class Fruit_Board(Screen):
                                        self.width - self.ninja.size[1] / 2)
             
     def switch_screen(self, *args):
-        self.remove_widget(self.pause_label)
-        self.remove_widget(self.resume_label)
-        self.remove_widget(self.pause_button)
-        self.remove_widget(self.time_button)
-
         self.manager.transition = WipeTransition()
         self.manager.current = 'login'
     
