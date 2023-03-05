@@ -71,7 +71,8 @@ class Sprite(Widget):
         self.size = size
         self.exploded = False
         self.spawn()
-
+        Clock.schedule_interval(self.move, 1 / 60)
+        
     def spawn(self):
         self.source = Sprite.__source[self.model]
 
@@ -128,6 +129,7 @@ class Sprite(Widget):
         self.vel_y = 0
         self.exploded = True
 
+    def move(self, interval):
         if self.model in ('watermelon', 'apple', 'mango', 'bonus', 'banana', 'kiwi', 'lime', 'peach', 'pear', 'pineapple', 'strawberry'):
             if self.exploded:
                 self.opacity -= 0.02
@@ -168,10 +170,10 @@ class Fruit_Board(Screen):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        Window.bind(on_key_down=self.on_key_down)
         Clock.schedule_interval(self.tick, 0.2)
         Clock.schedule_interval(self.spawn_fruitall, 0.2)
         Clock.schedule_interval(self.garbage_collect, 1 / 60)
+        Clock.schedule_interval(self.auto_shoot, 0.3)
 
         self.sound = SoundLoader.load('../assets/sound/soundtrack.mp3')
         self.sound.bind(on_stop=self.on_sound_finish)
@@ -268,6 +270,8 @@ class Fruit_Board(Screen):
                 if collided:
                     self.remove_widget(blade)
                     self.blades.remove(blade)
+                    self.sound = SoundLoader.load('../assets/sound/splashfruit.mp3')
+                    self.sound.play()
                     fruit.hp -= 1
                     self.score += 1
 
@@ -317,13 +321,12 @@ class Fruit_Board(Screen):
 
         self.manager.transition = WipeTransition()
         self.manager.current = 'login'
-
-    def on_key_down(self, window, key, *args):
-        if key == Keyboard.keycodes['spacebar']:
-            if self.in_play:
-                blademissile = self.ninja.shoot()
-                self.blades.append(blademissile)
-                self.add_widget(blademissile)
+    
+    def auto_shoot(self, dt):
+        if self.in_play:
+            blademissile = self.ninja.shoot()           
+            self.blades.append(blademissile)
+            self.add_widget(blademissile)
 
 class Root(ScreenManager):
     ...
