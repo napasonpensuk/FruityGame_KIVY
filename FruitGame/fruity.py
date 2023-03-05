@@ -132,6 +132,12 @@ class Sprite(Widget):
         self.exploded = True
 
     def move(self, interval):
+        if self.model == 'bonus':
+            if self.exploded:
+                self.opacity -= 0.02
+            elif self.x <= 0 or (self.x >= 600 - self.size[0]):
+                self.vel_x *= -1
+                
         if self.model in ('watermelon', 'apple', 'mango', 'bonus', 'banana', 'kiwi', 'lime', 'peach', 'pear', 'pineapple', 'strawberry'):
             if self.exploded:
                 self.opacity -= 0.02
@@ -284,6 +290,8 @@ class Fruit_Board(Screen):
 
             elif collide_1_1(wid, self.ninja):
                 self.bonus.remove(wid)
+                self.sound = SoundLoader.load('../assets/sound/bonussound.mp3')
+                self.sound.play()
 
                 wid.explode()
                 callback = partial(self.clear_sprite, spr=wid)
@@ -315,6 +323,17 @@ class Fruit_Board(Screen):
         self.ninja.offset_x = None
         self.ninja.offset_y = None
 
+    def on_touch_move(self, touch):
+        if not self.in_play:
+            return super().on_touch_down(touch)
+
+        if self.ninja.offset_x and self.ninja.offset_y:
+            self.ninja.ninjacloud = True
+            self.ninja.center_x = min(max(touch.x + self.ninja.offset_x, self.ninja.size[0] / 2),
+                                       self.width - self.ninja.size[0] / 2)
+            self.ninja.center_y = min(max(touch.y + self.ninja.offset_y, self.ninja.size[1] / 2),
+                                       self.width - self.ninja.size[1] / 2)
+            
     def switch_screen(self, *args):
         self.remove_widget(self.pause_label)
         self.remove_widget(self.resume_label)
@@ -329,6 +348,8 @@ class Fruit_Board(Screen):
             blademissile = self.ninja.shoot()           
             self.blades.append(blademissile)
             self.add_widget(blademissile)
+            self.sound = SoundLoader.load('../assets/sound/bladeshoot.mp3')
+            self.sound.play()
 
 class Root(ScreenManager):
     ...
