@@ -70,6 +70,19 @@
                     self.size[0]/6, self.size[1] * 2/3
                 width: 0.2
 
+        Image:
+            size: root.size[0] * 5/12, root.size[0] * 5/12 * 725/410  # keep aspect ratio
+            size_hint: (None, None)
+            pos: root.size[0]/6, root.size[1] * 5/8
+            source: '../assets/bracket.png'
+
+        Image:
+            size: root.size[0]/3, root.size[0]/3 * 600/450  # keep aspect ratio
+            size_hint: (None, None)
+            pos: root.size[0] * 2/3, root.size[1]/2
+            source: '../assets/splasshlogin.png'
+        
+
         Label:
             text: 'Fruity Game'
             pos_hint: {'center_y': 0.79}
