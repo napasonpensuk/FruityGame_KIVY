@@ -9,7 +9,6 @@ import random
 from functools import partial
 from kivy.clock import Clock
 from kivy.core.text import LabelBase
-from kivy.core.window import Keyboard, Window
 from kivy.lang import Builder
 from kivy.metrics import dp
 from kivy.properties import (
@@ -123,6 +122,9 @@ class Sprite(Widget):
         if self.model != 'bonus':
             self.source = '../assets/splash.png'
             self.size = 130, 130
+        else:
+            self.source = '../assets/wingwing.png'
+            self.size = 170, 170
 
         self.angle = 0
         self.vel_x = 0
